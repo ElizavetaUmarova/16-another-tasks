@@ -24,19 +24,33 @@ const ToDoList = {
   }
 };
 
-// Пример использования:
-ToDoList.addTask('Помыть посуду', 1);
-ToDoList.addTask('Вынести мусор', 3);
-ToDoList.addTask('Позаниматься', 2);
+const newTask = {
+  tasks: [{ 
+    id: 1, 
+    name: 'тест', 
+    description: 'описание',
+    order: 0
+    }]
+};
 
-console.log(ToDoList.tasks);
+// Приводим к нужному виду для совместимости с ToDoList (title, id, priority)
+newTask.tasks = newTask.tasks.map(task => ({
+  id: task.id,
+  title: task.name,
+  priority: task.order
+}));
 
-ToDoList.updateTask(2, { title: 'Вынести мусор на улицу', priority: 1 });
-console.log(ToDoList.tasks);
+// 1. Добавим задачу
+ToDoList.addTask.call(newTask, 'Новое задание', 2);
 
-ToDoList.removeTask(1);
-console.log(ToDoList.tasks);
+// 2. Обновим первую задачу
+ToDoList.updateTask.call(newTask, 1, { title: 'Исправленный тест', priority: 3 });
 
-ToDoList.sortByPriority();
-console.log(ToDoList.tasks);
+// 3. Удалим вторую задачу (id:2)
+ToDoList.removeTask.call(newTask, 2);
 
+// 4. Отсортируем задачи по приоритету
+ToDoList.sortByPriority.call(newTask);
+
+// Проверим итоговый массив
+console.log(newTask.tasks);
